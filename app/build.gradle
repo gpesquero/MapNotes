@@ -6,8 +6,8 @@ android {
         applicationId "osm.mapnotes"
         minSdkVersion 26
         targetSdkVersion 37
-        versionCode 107
-        versionName "1.07 (Jan 31st, 2026)"
+        versionCode 10803
+        versionName "1.08.03 [2026-12-04]"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
