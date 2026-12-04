@@ -2,6 +2,7 @@
 .externalNativeBuild
 .gradle
 .idea/
+.idea/caches/deviceStreaming.xml
 .DS_Store
 /app/release
 /build
