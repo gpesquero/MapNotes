@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+  <string name="add_marker">Añadir marcador</string>
   <string name="are_you_sure_that_you_want_to_clear_tile_cache">¿Estás seguro que quieres limpiar la caché de teselas?</string>
   <string name="are_you_sure_that_you_want_to_delete_marker">¿Estás seguro que quieres borrar el marcador?</string>
 
@@ -32,6 +33,7 @@
 
   <string name="latitude_">Latitud:</string>
   <string name="loaded">Cargados</string>
+  <string name="location">Ubicación</string>
   <string name="longitude_">Longitud:</string>
 
   <string name="marker">Marcador</string>

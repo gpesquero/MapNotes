@@ -1,6 +1,7 @@
 package osm.mapnotes;
 
 import android.Manifest;
+import android.app.ActionBar;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -18,7 +19,6 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -28,7 +28,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import org.osmdroid.api.IMapController;
 import org.osmdroid.config.Configuration;
@@ -48,6 +51,7 @@ import org.osmdroid.views.overlay.compass.CompassOverlay;
 import org.osmdroid.views.overlay.compass.InternalCompassOrientationProvider;
 import org.osmdroid.views.overlay.mylocation.GpsMyLocationProvider;
 import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay;
+
 import osm.mapnotes.gpx.GpxManager;
 import osm.mapnotes.gui.GoToDialogFragment;
 import osm.mapnotes.gui.MarkerDialogFragment;
@@ -78,7 +82,6 @@ public class MainActivity extends AppCompatActivity
              View.OnClickListener
 {
   // OsmDroid objects.
-
   private MapView mMapView = null;
   private IMapController mMapController;
 
@@ -111,12 +114,20 @@ public class MainActivity extends AppCompatActivity
 
   int mZoomLevel = 0;
 
-  // Controls.
-  ImageView mImageViewLocation = null;
-  ImageView mImageViewPreferences = null;
-  ImageView mImageViewAddMarker = null;
-  ImageView mImageViewGoTo = null;
-  ImageView mImageViewShowKeepRightErrors = null;
+  FloatingActionButton mFabPreferences;
+  ViewGroup.MarginLayoutParams mFabPreferenceInitialMargins;
+
+  FloatingActionButton mFabShowKeepRightErrors;
+  ViewGroup.MarginLayoutParams mFabShowKeepRightErrorsInitialMargins;
+
+  FloatingActionButton mFabGoTo;
+  ViewGroup.MarginLayoutParams mFabGoToInitialMargins;
+
+  FloatingActionButton mFabLocation;
+  ViewGroup.MarginLayoutParams mFabLocationInitialMargins;
+
+  FloatingActionButton mFabAddMarker;
+  ViewGroup.MarginLayoutParams mFabAddMarkerInitialMargins;
 
   TextView mTextViewLog1 = null;
   TextView mTextViewLog2 = null;
@@ -152,6 +163,9 @@ public class MainActivity extends AppCompatActivity
   {
     super.onCreate(savedInstanceState);
 
+    // Enable edge to edge (for Android versions lower than Android 15).
+    WindowCompat.enableEdgeToEdge(getWindow());
+
     mApp = (MapNotesApplication) getApplication();
 
     mMarkerDatabase = mApp.getMarkerDatabase();
@@ -161,6 +175,10 @@ public class MainActivity extends AppCompatActivity
     mPreferences = mApp.getPreferences();
 
     setContentView(R.layout.activity_main);
+
+    ActionBar bar = getActionBar();
+    if (bar != null)
+      bar.hide();
 
     mMapView = findViewById(R.id.map);
     setMapTileSource();
@@ -187,20 +205,20 @@ public class MainActivity extends AppCompatActivity
       }
     }, MAP_LISTENER_DELAY));
 
-    mImageViewLocation = findViewById(R.id.imageViewLocation);
-    mImageViewLocation.setOnClickListener(this);
+    mFabPreferences = findViewById(R.id.fab_preferences);
+    mFabPreferences.setOnClickListener(this);
 
-    mImageViewPreferences = findViewById(R.id.imageViewPreferences);
-    mImageViewPreferences.setOnClickListener(this);
+    mFabAddMarker = findViewById(R.id.fab_add_marker);
+    mFabAddMarker.setOnClickListener(this);
 
-    mImageViewAddMarker = findViewById(R.id.imageViewAddMarker);
-    mImageViewAddMarker.setOnClickListener(this);
+    mFabShowKeepRightErrors = findViewById(R.id.fab_show_keepright_errors);
+    mFabShowKeepRightErrors.setOnClickListener(this);
 
-    mImageViewGoTo = findViewById(R.id.imageViewGoTo);
-    mImageViewGoTo.setOnClickListener(this);
+    mFabGoTo = findViewById(R.id.fab_goto);
+    mFabGoTo.setOnClickListener(this);
 
-    mImageViewShowKeepRightErrors = findViewById(R.id.imageViewShowKeepRightErrors);
-    mImageViewShowKeepRightErrors.setOnClickListener(this);
+    mFabLocation = findViewById(R.id.fab_location);
+    mFabLocation.setOnClickListener(this);
 
     updateIcons();
 
@@ -344,7 +362,22 @@ public class MainActivity extends AppCompatActivity
       }
     });
 
+    registerFabMargins();
     adjustWindowInsets(context);
+  }
+
+  private void registerFabMargins()
+  {
+    mFabPreferenceInitialMargins =
+      (ViewGroup.MarginLayoutParams) mFabPreferences.getLayoutParams();
+    mFabShowKeepRightErrorsInitialMargins =
+      (ViewGroup.MarginLayoutParams) mFabShowKeepRightErrors.getLayoutParams();
+    mFabGoToInitialMargins =
+      (ViewGroup.MarginLayoutParams) mFabGoTo.getLayoutParams();
+    mFabLocationInitialMargins =
+      (ViewGroup.MarginLayoutParams) mFabLocation.getLayoutParams();
+    mFabAddMarkerInitialMargins =
+      (ViewGroup.MarginLayoutParams) mFabAddMarker.getLayoutParams();
   }
 
   private void adjustWindowInsets(Context context)
@@ -360,39 +393,38 @@ public class MainActivity extends AppCompatActivity
 
       float scale = context.getResources().getDisplayMetrics().density;
 
+      // Apply top margin to Preference FAB (Floating Action Button).
+      mlp = (ViewGroup.MarginLayoutParams) mFabPreferences.getLayoutParams();
+      mlp.topMargin = mFabPreferenceInitialMargins.topMargin + insets.top;
+      mFabPreferences.setLayoutParams(mlp);
+
+      // Apply bottom margin to Add Marker FAB (Floating Action Button).
+      mlp = (ViewGroup.MarginLayoutParams) mFabAddMarker.getLayoutParams();
+      mlp.bottomMargin = mFabAddMarkerInitialMargins.bottomMargin + insets.bottom;
+      mFabAddMarker.setLayoutParams(mlp);
+
+      // Apply bottom margin to ShowKeepRightErrors FAB (Floating Action Button).
+      mlp = (ViewGroup.MarginLayoutParams) mFabShowKeepRightErrors.getLayoutParams();
+      mlp.bottomMargin = mFabShowKeepRightErrorsInitialMargins.bottomMargin + insets.bottom;
+      mFabShowKeepRightErrors.setLayoutParams(mlp);
+
+      // Apply bottom margin to GoTo FAB (Floating Action Button).
+      mlp = (ViewGroup.MarginLayoutParams) mFabGoTo.getLayoutParams();
+      mlp.bottomMargin = mFabGoToInitialMargins.bottomMargin + insets.bottom;
+      mFabGoTo.setLayoutParams(mlp);
+
+      // Apply bottom margin to Location FAB (Floating Action Button).
+      mlp = (ViewGroup.MarginLayoutParams) mFabLocation.getLayoutParams();
+      mlp.bottomMargin = mFabLocationInitialMargins.bottomMargin + insets.bottom;
+      mFabLocation.setLayoutParams(mlp);
+
       // Apply top margin to Compass control.
       mCompassOverlay.setCompassCenter(35, 35 + insets.top / scale);
 
       // Apply bottom margin to Zoom control.
       mMapView.getZoomController().getDisplay().setAdditionalPixelMargins(0, 0, 0, insets.bottom);
 
-      // Apply top margin to Preferences control.
-      mlp = (ViewGroup.MarginLayoutParams) mImageViewPreferences.getLayoutParams();
-      mlp.topMargin = insets.top;
-      mImageViewPreferences.setLayoutParams(mlp);
-
-      // Apply bottom margin to GoTo control.
-      mlp = (ViewGroup.MarginLayoutParams) mImageViewGoTo.getLayoutParams();
-      mlp.bottomMargin = insets.bottom;
-      mImageViewGoTo.setLayoutParams(mlp);
-
-      // Apply bottom margin to ShowKeepRight control.
-      mlp = (ViewGroup.MarginLayoutParams) mImageViewShowKeepRightErrors.getLayoutParams();
-      mlp.bottomMargin = insets.bottom;
-      mImageViewShowKeepRightErrors.setLayoutParams(mlp);
-
-      // Apply bottom margin to Location control.
-      mlp = (ViewGroup.MarginLayoutParams) mImageViewLocation.getLayoutParams();
-      mlp.bottomMargin = insets.bottom;
-      mImageViewLocation.setLayoutParams(mlp);
-
-      // Apply bottom margin to AddMarker control.
-      mlp = (ViewGroup.MarginLayoutParams) mImageViewAddMarker.getLayoutParams();
-      mlp.bottomMargin = insets.bottom;
-      mImageViewAddMarker.setLayoutParams(mlp);
-
-      // Return CONSUMED if you don't want the window insets to keep passing
-      // down to descendant views.
+      // Return CONSUMED so window insets are not passed down to descendant views.
       return WindowInsetsCompat.CONSUMED;
     });
   }
@@ -406,7 +438,8 @@ public class MainActivity extends AppCompatActivity
     else
       drawableId = android.R.drawable.radiobutton_off_background;
 
-    mImageViewShowKeepRightErrors.setImageDrawable(getDrawable(drawableId));
+    //mImageViewShowKeepRightErrors.setImageDrawable(getDrawable(drawableId));
+    mFabShowKeepRightErrors.setImageDrawable(getDrawable(drawableId));
   }
 
   private void loadMarkers()
@@ -559,24 +592,15 @@ public class MainActivity extends AppCompatActivity
   }
 
   @Override
-  public void onLocationChanged(Location location)
+  public void onLocationChanged(@NonNull Location location)
   {
     mLocation = location;
 
     updateLocationStatus();
 
-    if (mTick)
-    {
-      mImageViewLocation.setImageBitmap(redLocationIcon);
+    mFabLocation.setImageBitmap(mTick? redLocationIcon : grayLocationIcon);
 
-      mTick = false;
-    }
-    else
-    {
-      mImageViewLocation.setImageBitmap(grayLocationIcon);
-
-      mTick = true;
-    }
+    mTick = !mTick;
   }
 
   @Override
@@ -641,18 +665,9 @@ public class MainActivity extends AppCompatActivity
   @Override
   public void run()
   {
-    if (mTick)
-    {
-      mImageViewLocation.setImageBitmap(redLocationIcon);
+    mFabLocation.setImageBitmap(mTick? redLocationIcon : grayLocationIcon);
 
-      mTick = false;
-    }
-    else
-    {
-      mImageViewLocation.setImageBitmap(grayLocationIcon);
-
-      mTick = true;
-    }
+    mTick = !mTick;
   }
 
   void createLocationIcons(Context ctx)
@@ -695,7 +710,7 @@ public class MainActivity extends AppCompatActivity
   @Override
   public void onClick(View view)
   {
-    if (view == mImageViewLocation)
+    if (view == mFabLocation)
     {
       if (mLocation == null)
         return;
@@ -704,15 +719,14 @@ public class MainActivity extends AppCompatActivity
 
       mMapController.animateTo(centerPoint);
     }
-    else if (view == mImageViewPreferences)
+    else if (view == mFabPreferences)
     {
       Intent intent = new Intent(this, MainPreferencesActivity.class);
-
       startActivityForResult(intent, REQUEST_CODE_PREFERENCES);
     }
-    else if (view == mImageViewAddMarker)
+    else if (view == mFabAddMarker)
     {
-      GeoPoint center = (GeoPoint)mMapView.getMapCenter();
+      GeoPoint center = (GeoPoint) mMapView.getMapCenter();
 
       MarkerDialogFragment fragment = new MarkerDialogFragment();
 
@@ -729,13 +743,13 @@ public class MainActivity extends AppCompatActivity
 
       fragment.show(getSupportFragmentManager(), getString(R.string.dialog_marker));
     }
-    else if (view == mImageViewGoTo)
+    else if (view == mFabGoTo)
     {
       GoToDialogFragment fragment = new GoToDialogFragment();
 
       fragment.show(getSupportFragmentManager(), getString(R.string.dialog_go_to));
     }
-    else if (view == mImageViewShowKeepRightErrors)
+    else if (view == mFabShowKeepRightErrors)
     {
       // Reverse show KeepRight errors flag.
       mPreferences.mShowKeepRightErrors = !mPreferences.mShowKeepRightErrors;

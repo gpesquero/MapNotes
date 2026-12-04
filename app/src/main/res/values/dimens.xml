@@ -1,0 +1,7 @@
+<resources>
+  <dimen name="fab_corner">10dp</dimen>
+  <dimen name="fab_elevation">4dp</dimen>
+  <dimen name="fab_margin">16dp</dimen>
+  <dimen name="fab_size_default">56dp</dimen>
+  <dimen name="fab_size_mini">40dp</dimen>
+</resources>

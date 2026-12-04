@@ -3,12 +3,16 @@ package osm.mapnotes.preferences;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import osm.mapnotes.MapNotesApplication;
 import osm.mapnotes.MarkerDatabase;
 import osm.mapnotes.MarkerDatabase.MarkerData;
@@ -71,6 +75,23 @@ public class MainPreferencesActivity extends AppCompatActivity
     mTextViewMarkerDatabasePath = findViewById(R.id.textViewMarkerDatabasePath);
     mTextViewMarkerDatabasePath.setText(mPreferences.mDataPath +
       mPreferences.mMarkerDatabaseName);
+
+    View rootView = findViewById(android.R.id.content).getRootView();
+
+    // Check window insets.
+    ViewCompat.setOnApplyWindowInsetsListener(mTextViewVersion,
+      (v, windowInsets) -> {
+
+        // Get window insets.
+        Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+
+        ViewGroup.MarginLayoutParams mlp;
+        mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+        mlp.topMargin += insets.top;
+        v.setLayoutParams(mlp);
+
+        return WindowInsetsCompat.CONSUMED;
+    });
   }
 
   @Override

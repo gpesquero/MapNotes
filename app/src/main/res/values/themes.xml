@@ -1,0 +1,19 @@
+<resources>
+
+  <!-- Base activity theme. -->
+  <style name="Base.MainTheme" parent="Theme.Material3.Light.NoActionBar">
+    <item name="colorPrimary">@color/purpleDark</item>
+    <item name="colorOnPrimary">@color/purpleLight</item>
+  </style>
+
+  <!-- Main theme. -->
+  <style name="MainTheme" parent="Base.MainTheme"/>
+
+  <!-- Preference activities theme. -->
+  <style name="PreferenceActivityTheme" parent="Theme.Material3.Light">
+    <item name="actionBarStyle">@style/PreferenceActionBar</item>"
+    <item name="colorPrimary">@color/purpleDark</item>
+    <item name="colorOnPrimary">@color/purpleLight</item>
+  </style>
+
+</resources>

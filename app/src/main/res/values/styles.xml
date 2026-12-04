@@ -1,28 +1,33 @@
 <resources>
 
-    <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-    </style>
+  <style name="PreferenceActionBar" parent="@style/Widget.Material3.ActionBar.Solid">
+    <item name="background">@color/purpleLight</item>
+    <item name="titleTextStyle">@style/PreferenceActionBarTitle</item>
+    <item name="colorControlNormal">@color/purpleDark</item>
+    <item name="drawerArrowStyle">@style/PreferenceActionBarArrow</item>
+  </style>
 
-    <style name="MainActivityTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-    </style>
+  <style name="PreferenceActionBarArrow" parent="@style/Widget.AppCompat.DrawerArrowToggle">
+    <item name="color">@color/purpleDark</item>
+  </style>
 
-    <style name="MyFragmentStyle" parent="Theme.AppCompat.Light.Dialog">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-        <item name="android:windowActionBar">false</item>
-        <item name="android:windowNoTitle">false</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-    </style>
+  <style name="PreferenceActionBarTitle" parent="@style/TextAppearance.Material3.ActionBar.Title">
+    <item name="android:textColor">@color/purpleDark</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+
+  <style name="MyFragmentStyle" parent="Theme.AppCompat.Light.Dialog">
+    <item name="windowActionBar">false</item>
+    <item name="windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+    <item name="android:windowNoTitle">false</item>
+    <item name="colorPrimary">@color/purpleDark</item>
+    <item name="colorOnPrimary">@color/purpleLight</item>
+  </style>
+
+  <style name="ShapeAppearance.App.SquareFab" parent="">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">@dimen/fab_corner</item>
+  </style>
 
 </resources>
