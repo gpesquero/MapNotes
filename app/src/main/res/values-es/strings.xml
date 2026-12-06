@@ -59,6 +59,8 @@
   <string name="time_stamp_">Marca temporal:</string>
   <string name="title_">Título:</string>
 
+  <string name="version">Versión</string>
+
   <string name="zoom">Zoom</string>
 
 </resources>

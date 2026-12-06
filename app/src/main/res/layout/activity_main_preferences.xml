@@ -5,94 +5,56 @@
   android:layout_height="match_parent"
   android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/textViewVersion"
-        android:layout_width="match_parent"
-        android:layout_height="30dp"
-        android:layout_centerHorizontal="true"
-        android:layout_centerVertical="true"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="20dp"
-        android:background="@drawable/textview_border"
-        android:gravity="center"
-        android:text="Version"
-        android:textAppearance="@style/TextAppearance.AppCompat.Medium" />
+  <Button
+    android:id="@+id/buttonTilePreferences"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="20dp"
+    android:layout_marginEnd="20dp"
+    android:layout_marginTop="20dp"
+    android:text="@string/tile_preferences"/>
 
-    <Button
-        android:id="@+id/buttonTilePreferences"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginTop="20dp"
-        android:text="@string/tile_preferences" />
+  <Button
+    android:id="@+id/buttonKeepRightErrorsPreferences"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="20dp"
+    android:layout_marginEnd="20dp"
+    android:layout_marginTop="20dp"
+    android:text="@string/keep_right_errors_preferences"/>
 
-    <Button
-        android:id="@+id/buttonKeepRightErrorsPreferences"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginTop="20dp"
-        android:text="@string/keep_right_errors_preferences" />
+  <Button
+    android:id="@+id/buttonDebugPreferences"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="20dp"
+    android:layout_marginEnd="20dp"
+    android:layout_marginTop="20dp"
+    android:layout_marginBottom="20dp"
+    android:text="@string/debug_preferences"/>
 
-    <Button
-        android:id="@+id/buttonDebugPreferences"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginTop="20dp"
-        android:text="@string/debug_preferences" />
+  <TextView
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/separator_width"
+    android:layout_marginEnd="6dp"
+    android:layout_marginStart="6dp"
+    android:background="@color/purpleDark"/>
 
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:textStyle="bold"
-        android:text="@string/data_path_"/>
+  <osm.mapnotes.preferences.PreferenceRecyclerView
+    android:id="@+id/recyclerViewMarkers"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/>
 
-    <TextView
-        android:id="@+id/textViewDataPath"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginTop="2dp"
-        android:maxLines="3"
-        android:gravity="center"
-        android:background="@drawable/textview_border"/>
+  <TextView
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/separator_width"
+    android:layout_marginEnd="6dp"
+    android:layout_marginStart="6dp"
+    android:background="@color/purpleDark"/>
 
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:textStyle="bold"
-        android:text="@string/marker_database_path_"/>
-
-    <TextView
-        android:id="@+id/textViewMarkerDatabasePath"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginTop="2dp"
-        android:maxLines="3"
-        android:gravity="center"
-        android:background="@drawable/textview_border"/>
-
-    <Button
-        android:id="@+id/buttonExportMarkers"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginTop="20dp"
-        android:text="@string/export_markers" />
+  <osm.mapnotes.preferences.PreferenceRecyclerView
+    android:id="@+id/recyclerViewVersion"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/>
 
 </LinearLayout>

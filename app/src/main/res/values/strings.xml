@@ -69,6 +69,8 @@
   <string name="time_stamp_">Time Stamp:</string>
   <string name="title_">Title:</string>
 
+  <string name="version">Version</string>
+
   <string name="zoom">Zoom</string>
 
 </resources>

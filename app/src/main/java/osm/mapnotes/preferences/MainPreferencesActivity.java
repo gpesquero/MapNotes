@@ -5,11 +5,9 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -24,24 +22,26 @@ import osm.mapnotes.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 public class MainPreferencesActivity extends AppCompatActivity
-  implements View.OnClickListener
+  implements View.OnClickListener,
+             PreferenceItemClickedListener
 {
   MapNotesApplication mApp;
 
   MapNotesPreferences mPreferences;
 
-  TextView mTextViewVersion;
-
   Button mButtonTilePreferences;
   Button mButtonKeepRightErrorsPreferences;
   Button mButtonDebugPreferences;
-  Button mButtonExportMarkers;
 
-  TextView mTextViewDataPath;
-  TextView mTextViewMarkerDatabasePath;
+  PreferenceRecyclerView mRecyclerViewMarkers;
+  PreferenceRecyclerView mRecyclerViewVersion;
+
+  final int PREF_ITEM_ID_NONE = 0;
+  final int PREF_ITEM_ID_EXPORT_MARKERS = 1;
 
   @Override
   protected void onCreate(Bundle savedInstanceState)
@@ -54,9 +54,6 @@ public class MainPreferencesActivity extends AppCompatActivity
 
     mPreferences = mApp.getPreferences();
 
-    mTextViewVersion = findViewById(R.id.textViewVersion);
-    mTextViewVersion.setText(mApp.getAppName(this) + " v" + mApp.getAppVersion());
-
     mButtonTilePreferences = findViewById(R.id.buttonTilePreferences);
     mButtonTilePreferences.setOnClickListener(this);
 
@@ -66,20 +63,24 @@ public class MainPreferencesActivity extends AppCompatActivity
     mButtonDebugPreferences = findViewById(R.id.buttonDebugPreferences);
     mButtonDebugPreferences.setOnClickListener(this);
 
-    mButtonExportMarkers = findViewById(R.id.buttonExportMarkers);
-    mButtonExportMarkers.setOnClickListener(this);
+    // Notes preference list.
+    List<PreferenceItem> itemList = new ArrayList<>();
+    itemList.add(new PreferenceItem(PREF_ITEM_ID_EXPORT_MARKERS, getString(R.string.export_markers),
+                                    null, android.R.drawable.ic_menu_share));
 
-    mTextViewDataPath = findViewById(R.id.textViewDataPath);
-    mTextViewDataPath.setText(mPreferences.mDataPath);
+    mRecyclerViewMarkers = findViewById(R.id.recyclerViewMarkers);
+    mRecyclerViewMarkers.init(this, itemList, this);
 
-    mTextViewMarkerDatabasePath = findViewById(R.id.textViewMarkerDatabasePath);
-    mTextViewMarkerDatabasePath.setText(mPreferences.mDataPath +
-      mPreferences.mMarkerDatabaseName);
+    // Version preference list.
+    itemList = new ArrayList<>();
+    itemList.add(new PreferenceItem(PREF_ITEM_ID_NONE, getString(R.string.version),
+                                    mApp.getAppVersion(), android.R.drawable.ic_dialog_info));
 
-    View rootView = findViewById(android.R.id.content).getRootView();
+    mRecyclerViewVersion = findViewById(R.id.recyclerViewVersion);
+    mRecyclerViewVersion.init(this, itemList, this);
 
     // Check window insets.
-    ViewCompat.setOnApplyWindowInsetsListener(mTextViewVersion,
+    ViewCompat.setOnApplyWindowInsetsListener(mButtonTilePreferences,
       (v, windowInsets) -> {
 
         // Get window insets.
@@ -112,7 +113,12 @@ public class MainPreferencesActivity extends AppCompatActivity
       Intent intent = new Intent(this, DebugPreferencesActivity.class);
       startActivity(intent);
     }
-    else if (view == mButtonExportMarkers)
+  }
+
+  @Override
+  public void onPreferenceItemClicked(int itemId)
+  {
+    if (itemId == PREF_ITEM_ID_EXPORT_MARKERS)
     {
       String toastString;
 
