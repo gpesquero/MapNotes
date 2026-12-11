@@ -23,8 +23,12 @@
   <string name="error_getting_map_markers">Error getting map markers</string>
   <string name="error_marker_database_is_not_open">ERROR: Marker database is not open</string>
   <string name="error_writing_to_export_file_zz">Error writing to export file \'%1$s\'</string>
-  <string name="export_markers">Export markers</string>
-  <string name="exported_xx_map_markers_to_file_zz">Exported %1$d map marker(s) to file \'%2$s\'</string>
+  <string name="error_zip_file_not_found">Error \'%1$s\' ZIP file not found</string>
+  <string name="error_zip_illegal_argument">Error ZIP illegal argument</string>
+  <string name="error_zip_io_exception">Error \'%1$s\' ZIP file IO Exception</string>
+  <string name="export_file_name" translatable="false">MapNotes (%1$s).osm</string>
+  <string name="export_notes">Export notes</string>
+  <string name="exported_xx_map_notes_to_file_yy_in_download_dir">Exported %1$d map note(s) to file \'%2$s\' in \'Download\' folder</string>
 
   <string name="go_to_">Go to…</string>
   <string name="go_to_marker_">Go to marker: </string>
