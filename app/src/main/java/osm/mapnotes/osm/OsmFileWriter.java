@@ -64,9 +64,16 @@ public class OsmFileWriter
         // Write node tags (if any).
         for (String key : nodeTags.keySet())
         {
+          String value = nodeTags.get(key);
+          if (value == null)
+            value = "";
+
+          // Replace any '\n' character with 0x0A.
+          value = value.replace("\n", "0x0A");
+
           mFileWriter.write(String.format(Locale.US,
                                           "    <tag k='%s' v='%s'/>\n",
-                                          key, nodeTags.get(key)));
+                                          key, value));
         }
 
         // Write node closure (if applicable).
